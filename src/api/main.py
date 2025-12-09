@@ -1,5 +1,6 @@
 # src/api/main.py
 from fastapi import FastAPI, status
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 # Importar el router de métricas
 from src.api.routes import metrics_routes
@@ -30,6 +31,13 @@ app = FastAPI(
     title="Progress Service - Scriptoria AI",
     description="Microservicio para gestionar el progreso, métricas y logros de los usuarios.",
     version="1.0.0"
+)
+
+# Middleware de seguridad (MSTG-NETWORK-1)
+# Solo acepta requests del API Gateway o hosts confiables
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=["api.scriptoria.com", "localhost", "progress-service", "127.0.0.1"]
 )
 
 # --- Inclusión de Rutas ---
